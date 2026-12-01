@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Tokens de diseño: colores de PowerMas sobre una base neutra y fría */
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-tinta: #1d2433;
+  --color-tenue: #5b6474;
+  --color-linea: #dde1e8;
+  --color-fondo: #f4f5f8;
+  --color-marca: #6b2d7b;
+  --color-marca-oscuro: #55225f;
+  --color-marca-suave: #f3ebf6;
+  --color-acento: #1683c6;
+  --color-error: #b42318;
+  --color-error-suave: #fef3f2;
+  --color-exito: #067647;
+}
+
+body {
+  @apply bg-fondo text-tinta antialiased;
+  font-feature-settings: "tnum" 0;
+}
+
+/* Panel lateral: entra desde la derecha al abrirse */
+dialog.panel-lateral[open] {
+  animation: entrar-panel 180ms ease-out;
+}
+
+@keyframes entrar-panel {
+  from { transform: translateX(24px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.panel-lateral[open] { animation: none; }
+}
