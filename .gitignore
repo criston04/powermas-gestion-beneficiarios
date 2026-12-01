@@ -9,8 +9,6 @@ appsettings.Development.json
 # Node
 node_modules/
 dist/
-.env
-.env.local
 npm-debug.log*
 
 # OS / editor
@@ -20,3 +18,4 @@ Thumbs.db
 
 # Documento del caso (no publicar)
 *.pdf
+config.bat
